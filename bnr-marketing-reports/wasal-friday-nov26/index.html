@@ -426,6 +426,11 @@ footer a { color: var(--ink); text-decoration: none; font-weight: 500; }
 .plan-grid.three { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 900px) { .plan-grid.three { grid-template-columns: 1fr; } .chart-box { height: 230px; } .cmp-table { font-size: 13px; } }
 @media print { .pv-two-col .pv-table { margin: 0; } }
+.growth-card .value.sm { font-size: 26px; }
+.growth-card .value .unit { font-size: 14px; font-weight: 700; color: var(--ink-mute); }
+.growth-card .sub { font-size: 12px; color: var(--ink-mute); line-height: 1.4; margin-top: 6px; }
+.growth-cards.kpi-row.three { grid-template-columns: repeat(3, 1fr); margin-top: 16px; }
+@media (max-width: 900px) { .growth-cards.kpi-row.three { grid-template-columns: 1fr; } .growth-card .value.sm { font-size: 22px; } }
 </style>
 </head>
 <body>
@@ -550,6 +555,56 @@ footer a { color: var(--ink); text-decoration: none; font-weight: 500; }
     </div>
   </div>
 
+  <h3 class="display-m" style="margin-top:40px;margin-bottom:4px;">The Operation at a Glance</h3>
+  <p class="lede" style="margin-bottom:0;">Sales team view of the whole month, Nov 1 &ndash; 30.</p>
+  <div class="key-finding" style="margin-top:20px;">
+    <div class="kf-label">Key message</div>
+    <div class="kf-text">GMV net reached 2.01M MAD and the goal excluding B2B was hit at 103%, but a third of sub-orders were cancelled and delivered NMV is only 0.95M MAD.</div>
+  </div>
+  <div class="growth-cards kpi-row">
+    <div class="growth-card compact"><div class="label">GMV net</div><div class="value sm">2,008,055 <span class="unit">MAD</span></div><div class="sub">Baseline 541,250 &middot; +271%</div></div>
+    <div class="growth-card compact"><div class="label">Goal reached excl. B2B</div><div class="value sm">103%</div><div class="sub">1.86M against a 1.8M MAD goal</div></div>
+    <div class="growth-card compact"><div class="label">Net orders</div><div class="value sm">3,573</div><div class="sub">Baseline 610 &middot; +486%</div></div>
+    <div class="growth-card compact"><div class="label">Net AOV</div><div class="value sm">562.0 <span class="unit">MAD</span></div><div class="sub">Excl. B2B: 496 MAD (131%)</div></div>
+    <div class="growth-card compact"><div class="label">Cancellation rate</div><div class="value sm">33.1%</div><div class="sub">1,599 sub-orders &middot; 746,279 MAD</div></div>
+    <div class="growth-card compact"><div class="label">NMV (delivered or invoiced)</div><div class="value sm">945,617 <span class="unit">MAD</span></div><div class="sub">47.1% of GMV net</div></div>
+    <div class="growth-card compact"><div class="label">Commission earned</div><div class="value sm">102,702 <span class="unit">MAD</span></div><div class="sub">10.9% of NMV</div></div>
+    <div class="growth-card compact"><div class="label">Due to sellers</div><div class="value sm">859,497 <span class="unit">MAD</span></div><div class="sub">Of which 808,414 invoiced at Dec 14</div></div>
+  </div>
+
+  <div class="card" style="margin-top:24px;">
+    <div class="card-title">GMV Net per Day, November (MAD)</div>
+    <div class="card-sub">Daily GMV net from the Wasal data lakehouse, matching the Sales team chart. Best day Nov 26 at 164,616 MAD.</div>
+    <div class="chart-box"><canvas id="chart-daily"></canvas></div>
+  </div>
+
+  <div class="card" style="margin-top:24px;">
+    <div class="card-title">Seller-Caused Cancellations by Reason</div>
+    <div class="card-sub">Key message: 7.7% of net sub-orders were cancelled for a seller reason (370 of 4,831), against 9.9% in October. Late acceptance and seller refusal make up 82% of cases.</div>
+    <div class="cmp-wrap">
+      <table class="cmp-table">
+        <thead><tr><th>Seller cancellation reason</th><th class="num">Nov sub-orders</th><th class="num">Nov rate</th><th class="num">Oct sub-orders</th><th class="num">Oct rate</th><th class="num">Change</th><th class="num">GMV cancelled Nov</th></tr></thead>
+        <tbody>
+          <tr><td>Late acceptance (SLA)</td><td class="num">160</td><td class="num">3.3%</td><td class="num">20</td><td class="num">2.2%</td><td class="num down">+1.1 pt</td><td class="num">65,308 MAD</td></tr>
+          <tr><td>Cancelled after seller refusal</td><td class="num">142</td><td class="num">2.9%</td><td class="num">48</td><td class="num">5.2%</td><td class="num up">&minus;2.3 pt</td><td class="num">61,675 MAD</td></tr>
+          <tr><td>Out of stock</td><td class="num">51</td><td class="num">1.1%</td><td class="num">19</td><td class="num">2.1%</td><td class="num up">&minus;1.0 pt</td><td class="num">30,945 MAD</td></tr>
+          <tr><td>Product page error</td><td class="num">7</td><td class="num">0.1%</td><td class="num">0</td><td class="num">0.0%</td><td class="num down">+0.1 pt</td><td class="num">8,164 MAD</td></tr>
+          <tr><td>Price error</td><td class="num">6</td><td class="num">0.1%</td><td class="num">2</td><td class="num">0.2%</td><td class="num up">&minus;0.1 pt</td><td class="num">4,481 MAD</td></tr>
+          <tr><td>Seller unavailable</td><td class="num">4</td><td class="num">0.1%</td><td class="num">2</td><td class="num">0.2%</td><td class="num up">&minus;0.1 pt</td><td class="num">703 MAD</td></tr>
+          <tr><td>Damaged product</td><td class="num">0</td><td class="num">0.0%</td><td class="num">0</td><td class="num">0.0%</td><td class="num">0.0 pt</td><td class="num">0 MAD</td></tr>
+          <tr><td>Failed quality check</td><td class="num">0</td><td class="num">0.0%</td><td class="num">0</td><td class="num">0.0%</td><td class="num">0.0 pt</td><td class="num">0 MAD</td></tr>
+          <tr><td><strong>Total seller causes (average)</strong></td><td class="num">370</td><td class="num">7.7%</td><td class="num">91</td><td class="num">9.9%</td><td class="num up">&minus;2.2 pt</td><td class="num">171,276 MAD</td></tr>
+          <tr><td>All causes (reminder)</td><td class="num">1,625</td><td class="num">33.6%</td><td class="num">337</td><td class="num">36.7%</td><td class="num up">&minus;3.0 pt</td><td class="num">762,003 MAD</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="growth-cards kpi-row three">
+    <div class="growth-card compact"><div class="label">Average seller-cause rate</div><div class="value sm">7.7%</div><div class="sub">370 of 4,831 sub-orders. October: 9.9% (91 of 919).</div></div>
+    <div class="growth-card compact"><div class="label">Share of all cancellations</div><div class="value sm">22.8%</div><div class="sub">of November&rsquo;s 1,625 cancellations have a seller cause; the rest come from customers and delivery.</div></div>
+    <div class="growth-card compact"><div class="label">Two causes dominate</div><div class="value sm">82%</div><div class="sub">Late acceptance (160) and seller refusal (142): 302 of 370 cases.</div></div>
+  </div>
+
   <div class="card" style="margin-top:24px;">
     <div class="card-title">Wasal Friday Month vs October Baseline</div>
     <div class="card-sub">Sales team KPI table, Nov 1 &ndash; 30 against Oct 2 &ndash; 31.</div>
@@ -577,7 +632,7 @@ footer a { color: var(--ink); text-decoration: none; font-weight: 500; }
     <div class="insight good">
       <div class="insight-kicker">What Wasal Friday delivered</div>
       <div class="insight-title">Six times October&rsquo;s orders</div>
-      <div class="insight-body">Net orders rose from 610 to 3,573 and GMV net from 541K to 2.01M dhs, so the 1.8M GMV target for Black Friday was met. The peak (Nov 22 &ndash; 30) made 1.02M dhs, half of the month, and the best day was Nov 26 at 164,616 dhs.</div>
+      <div class="insight-body">Net orders rose from 610 to 3,573 and GMV net from 541K to 2.01M dhs, so the 1.8M GMV target was met: 103% excluding B2B (1.86M). The peak (Nov 22 &ndash; 30) made 1.02M dhs, half of the month, and the best day was Nov 26 at 164,616 dhs.</div>
     </div>
     <div class="insight warn">
       <div class="insight-kicker">To watch</div>
@@ -848,13 +903,13 @@ footer a { color: var(--ink); text-decoration: none; font-weight: 500; }
 <div class="pv-pie-row">
   <div class="pv-pie-card">
     <div class="t">GMV par Cat&eacute;gorie</div>
-    <div class="pv-pie-wrap"><div class="pv-pie" style="background: conic-gradient(#00c4cc 0% 38.8%, #00a3ff 38.8% 71.8%, #5b5fff 71.8% 82.4%, #7b61ff 82.4% 92.7%, #8b3dff 92.7% 95.2%, #00d9a3 95.2% 96.9%, #c3cad8 96.9% 100%);"></div></div>
-    <div class="pv-pie-legend"><span><i style="background:#00c4cc"></i>Maison 38.8%</span><span><i style="background:#00a3ff"></i>Tech 33%</span><span><i style="background:#5b5fff"></i>Beaut&eacute; 10.6%</span><span><i style="background:#7b61ff"></i>Fashion femme 10.3%</span><span><i style="background:#8b3dff"></i>Homme 2.5%</span><span><i style="background:#00d9a3"></i>Jardinage 1.7%</span><span><i style="background:#c3cad8"></i>Autre 3.1%</span></div>
+    <div class="pv-pie-wrap"><div class="pv-pie" style="background: conic-gradient(#00c4cc 0% 38.8%, #00a3ff 38.8% 71.8%, #5b5fff 71.8% 82.4%, #7b61ff 82.4% 92.7%, #8b3dff 92.7% 95.2%, #00d9a3 95.2% 95.9%, #c3cad8 95.9% 100%);"></div></div>
+    <div class="pv-pie-legend"><span><i style="background:#00c4cc"></i>Maison 38.8%</span><span><i style="background:#00a3ff"></i>Tech 33%</span><span><i style="background:#5b5fff"></i>Beaut&eacute; 10.6%</span><span><i style="background:#7b61ff"></i>Fashion femme 10.3%</span><span><i style="background:#8b3dff"></i>Homme 2.5%</span><span><i style="background:#00d9a3"></i>Culture 0.7%</span><span><i style="background:#c3cad8"></i>Autre 4.1%</span></div>
   </div>
   <div class="pv-pie-card">
     <div class="t">SKU par Cat&eacute;gorie</div>
-    <div class="pv-pie-wrap"><div class="pv-pie" style="background: conic-gradient(#00c4cc 0% 37.9%, #00a3ff 37.9% 51.8%, #5b5fff 51.8% 62.7%, #7b61ff 62.7% 71.5%, #8b3dff 71.5% 77.3%, #00d9a3 77.3% 82.8%, #ffb020 82.8% 87.6%, #ff6b8b 87.6% 91.3%, #64748b 91.3% 93.5%, #c3cad8 93.5% 100%);"></div></div>
-    <div class="pv-pie-legend"><span><i style="background:#00c4cc"></i>Beaut&eacute; 37.9%</span><span><i style="background:#00a3ff"></i>Fashion 13.9%</span><span><i style="background:#5b5fff"></i>Maison 10.9%</span><span><i style="background:#7b61ff"></i>Tech 8.8%</span><span><i style="background:#8b3dff"></i>Culture &amp; Loisirs 5.8%</span><span><i style="background:#00d9a3"></i>Homme 5.5%</span><span><i style="background:#ffb020"></i>Jardinage 4.8%</span><span><i style="background:#ff6b8b"></i>Maman &amp; b&eacute;b&eacute; 3.7%</span><span><i style="background:#64748b"></i>Sport 2.2%</span><span><i style="background:#c3cad8"></i>Autre 6.5%</span></div>
+    <div class="pv-pie-wrap"><div class="pv-pie" style="background: conic-gradient(#00c4cc 0% 37.9%, #00a3ff 37.9% 51.8%, #5b5fff 51.8% 62.7%, #7b61ff 62.7% 71.2%, #8b3dff 71.2% 77%, #00d9a3 77% 82.5%, #ffb020 82.5% 87.3%, #ff6b8b 87.3% 90.4%, #64748b 90.4% 92.6%, #c3cad8 92.6% 100%);"></div></div>
+    <div class="pv-pie-legend"><span><i style="background:#00c4cc"></i>Beaut&eacute; 37.9%</span><span><i style="background:#00a3ff"></i>Fashion 13.9%</span><span><i style="background:#5b5fff"></i>Maison 10.9%</span><span><i style="background:#7b61ff"></i>Tech 8.5%</span><span><i style="background:#8b3dff"></i>Culture &amp; Loisirs 5.8%</span><span><i style="background:#00d9a3"></i>Homme 5.5%</span><span><i style="background:#ffb020"></i>Jardinage 4.8%</span><span><i style="background:#ff6b8b"></i>Maman &amp; b&eacute;b&eacute; 3.1%</span><span><i style="background:#64748b"></i>Sport 2.2%</span><span><i style="background:#c3cad8"></i>Autre 7.4%</span></div>
   </div>
 </div>
 
@@ -868,8 +923,8 @@ footer a { color: var(--ink); text-decoration: none; font-weight: 500; }
 </table>
 
 <div class="pv-two-col" style="margin-top:8px;">
-  <div class="pv-note-box good"><div class="t">What Wasal Friday delivered</div><p>Net orders rose from 610 to 3,573 and GMV net from 541K to 2.01M dhs, so the 1.8M GMV target was met. The peak (Nov 22 to 30) made 1.02M dhs, half of the month; best day Nov 26 at 164,616 dhs.</p></div>
-  <div class="pv-note-box warn"><div class="t">To watch</div><p>AOV net fell to 562 dhs from 887 while the median basket rose 43% to 342: more mid-size consumer orders. B2B GMV net halved to 120,518 dhs (9 orders), which explains most of the AOV drop.</p></div>
+  <div class="pv-note-box good"><div class="t">What Wasal Friday delivered</div><p>Net orders rose from 610 to 3,573 and GMV net from 541K to 2.01M dhs: 103% of the 1.8M goal excluding B2B (1.86M). The peak (Nov 22 to 30) made 1.02M dhs; best day Nov 26 at 164,616 dhs.</p></div>
+  <div class="pv-note-box warn"><div class="t">To watch</div><p>NMV 945,617 dhs (47.1% of GMV net), commission 102,702 dhs. 33.1% of sub-orders cancelled; seller causes 7.7% (9.9% in Oct), 82% of them late acceptance or seller refusal. AOV 562 vs 887: B2B halved.</p></div>
 </div>
 </div>
 
@@ -997,11 +1052,11 @@ function safeChart(id, config) {
 
 var topSellerNames = ["VENEZIA", "ROCH", "ELECTRO ELAISSI", "DIGITRONICS", "NEXT LEVEL PC", "UGG OUTLET", "GROUPE SEB", "TAURUS", "STORE YAHYA", "E-SELECT"];
 var topSellerValues = [215231, 205461, 169487, 120042, 81022, 72434, 66867, 65205, 55321, 51569];
-var gmvCatLabels = ["Maison", "Tech", "Beauté", "Fashion femme", "Homme", "Jardinage", "Autre"];
-var gmvCatValues = [38.8, 33, 10.6, 10.3, 2.5, 1.7, 3.1];
+var gmvCatLabels = ["Maison", "Tech", "Beauté", "Fashion femme", "Homme", "Culture", "Autre"];
+var gmvCatValues = [38.8, 33, 10.6, 10.3, 2.5, 0.7, 4.1];
 var gmvCatColors = ["#00c4cc", "#00a3ff", "#5b5fff", "#7b61ff", "#8b3dff", "#00d9a3", "#c3cad8"];
 var skuCatLabels = ["Beauté", "Fashion", "Maison", "Tech", "Culture & Loisirs", "Homme", "Jardinage et bricolage", "Maman & bébé", "Sport", "Autre"];
-var skuCatValues = [37.9, 13.9, 10.9, 8.8, 5.8, 5.5, 4.8, 3.7, 2.2, 6.5];
+var skuCatValues = [37.9, 13.9, 10.9, 8.5, 5.8, 5.5, 4.8, 3.1, 2.2, 7.4];
 var skuCatColors = ["#00c4cc", "#00a3ff", "#5b5fff", "#7b61ff", "#8b3dff", "#00d9a3", "#ffb020", "#ff6b8b", "#64748b", "#c3cad8"];
 var salesGoalPct = 66;
 
@@ -1039,6 +1094,20 @@ function pieConfig(labels, values, colors) {
 }
 safeChart('chart-gmv-cat', pieConfig(gmvCatLabels, gmvCatValues, gmvCatColors));
 safeChart('chart-sku-cat', pieConfig(skuCatLabels, skuCatValues, skuCatColors));
+
+safeChart('chart-daily', {
+  type: 'bar',
+  data: { labels: Array.from({length: 30}, function(_, i) { return String(i + 1); }),
+    datasets: [{ label: 'GMV net (MAD)', data: [11187, 50966, 52878, 82596, 119777, 52357, 28855, 38582, 40238, 35718, 39291, 29440, 18197, 25576, 28769, 42868, 50243, 47613, 71965, 61163, 61031, 43534, 72716, 134186, 125571, 164616, 142582, 159921, 125958, 49262],
+      backgroundColor: function(ctx) { return linGrad(ctx, [[0, cTeal], [1, cViolet]], true); }, borderRadius: 4,
+      datalabels: { display: false } }] },
+  options: { responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false },
+      tooltip: { backgroundColor: '#0a1226', padding: 10, cornerRadius: 10,
+        callbacks: { title: function(c) { return 'Nov ' + c[0].label; }, label: function(c) { return c.parsed.y.toLocaleString() + ' MAD'; } } } },
+    scales: { y: { beginAtZero: true, grid: { color: '#e3e8f0' }, ticks: { callback: function(v) { return (v / 1000) + 'K'; } } },
+      x: { grid: { display: false }, ticks: { font: { size: 10 } } } } }
+});
 
 safeChart('chart-weeks', {
   type: 'bar',
